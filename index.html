@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --paper: #fdfaf1;
+            --blue: #a8dadc;
+            --pink: #ffafcc;
+            --text: #457b9d;
+        }
+
+        body {
+            margin: 0;
+            background-color: #f1f1f1;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Notebook/Diary Container */
+        .diary-container {
+            width: 95%;
+            max-width: 500px;
+            height: 600px;
+            background: var(--paper);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            overflow: hidden;
+            border-left: 15px solid var(--text); /* "Binding" of the book */
+        }
+
+        .page {
+            display: none;
+            padding: 40px;
+            height: 100%;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            animation: slideIn 0.6s ease-out;
+        }
+
+        .active { display: flex; }
+
+        @keyframes slideIn {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+
+        h1 { font-family: 'Dancing Script', cursive; color: var(--text); font-size: 2.5rem; }
+        p { line-height: 1.6; color: #555; }
+
+        /* Photo Grid Styling */
+        .photo-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .photo-grid img {
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 3px solid white;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        /* Music Player UI */
+        .music-ui {
+            background: white;
+            padding: 15px;
+            border-radius: 20px;
+            width: 80%;
+            margin-top: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        .progress-bar {
+            height: 5px;
+            background: #eee;
+            border-radius: 5px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 60%;
+            background: var(--pink);
+        }
+
+        /* Buttons */
+        .nav-btn {
+            background: var(--text);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            cursor: pointer;
+            position: absolute;
+            bottom: 30px;
+            right: 30px;
+            font-weight: 600;
+        }
+
+        .nav-btn:hover { background: #1d3557; }
+
+        .doodle { font-size: 40px; margin: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="diary-container">
+        
+        <div id="p1" class="page active">
+            <div class="doodle">🌈 ✨</div>
+            <h1>Happy Birthday!!!</h1>
+            <div style="font-size: 80px; margin: 20px;">🎂</div>
+            <p>Today is all about you! Flip through this digital diary to see why you're so special.</p>
+            <button class="nav-btn" onclick="showPage(2)">Open Diary →</button>
+        </div>
+
+        <div id="p2" class="page">
+            <div class="doodle">📝</div>
+            <h1>My Wish For You</h1>
+            <p>"I hope your year is as beautiful and kind as your heart. Thank you for being the person who makes every ordinary moment feel extraordinary."</p>
+            <div style="color: var(--pink); font-size: 30px;">💖</div>
+            <button class="nav-btn" onclick="showPage(3)">Next Page →</button>
+        </div>
+
+        <div id="p3" class="page">
+            <h1>Our Best Moments</h1>
+            <div class="photo-grid">
+                <img src="ummi.jpeg" alt="Memory 1">
+                <video src="ummieey.mp4" controls width="120px" height="120px" autoplay></video>
+                <img src="we.jpeg" alt="Memory 3">
+                <video src="ummmmiii.mp4" width="120px" height="120px" controls></video> 
+            </div>
+            <p style="margin-top: 15px;">Every picture tells a story I never want to forget.</p>
+            <button class="nav-btn" onclick="showPage(4)">Last Page →</button>
+        </div>
+
+        <div id="p4" class="page">
+            <h1>I Like Me Better When I'm With You</h1>
+            <div class="music-ui">
+                <div style="font-size: 12px; color: #888;">Now Playing</div>
+                <div style="font-weight: 600;"> - its my birthday</div>
+                <div class="progress-bar"><div class="progress-fill"></div></div>
+                <div style="display: flex; justify-content: space-around; font-size: 20px;">
+                    ⏮️ ⏸️ ⏭️
+                </div>
+            </div>
+            <h2 style="font-family: 'Dancing Script'; margin-top: 30px;">Forever & Always.</h2>
+            <button class="nav-btn" onclick="showPage(1)">Back to Start 🔄</button>
+        </div>
+
+    </div>
+    <footer style="display: flex; position: absolute;bottom: 10px; background-color:grey;">
+        call/whatsapp 09068622680/09121654830
+    </footer>
+
+    <script>
+        function showPage(num) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById('p' + num).classList.add('active');
+        }
+    </script>
+</body>
+</html>
